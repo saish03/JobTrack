@@ -1,0 +1,939 @@
+
+/* =========================================
+   JOBTRACK - MY APPLICATIONS
+   Peach & Cream Theme
+========================================= */
+
+.job-applications-page {
+  width: 100%;
+  min-width: 0;
+  animation: applicationsFadeUp 0.45s ease both;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes applicationsFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes applicationsSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   MAIN APPLICATIONS SECTION
+========================================= */
+
+.job-applications-page .applications-section {
+  width: 100%;
+  min-width: 0;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid #f1e6df;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px rgba(92, 65, 52, 0.05);
+}
+
+/* =========================================
+   SECTION HEADER
+========================================= */
+
+.applications-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.applications-section-header h2 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: #493a35;
+  letter-spacing: -0.5px;
+}
+
+.applications-section-header p {
+  margin-top: 7px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #8e7c74;
+}
+
+.application-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 28px;
+  padding: 0 9px;
+  background: #fff0e6;
+  color: #b76d52;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.applications-heading-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  background: #fff0e6;
+  color: #c47e62;
+  border-radius: 13px;
+  font-size: 22px;
+}
+
+/* =========================================
+   SEARCH AND FILTERS
+========================================= */
+
+.job-applications-page .application-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.job-applications-page .search-box {
+  flex: 1 1 220px;
+  min-width: 0;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 13px;
+  background: #fffbf7;
+  border: 1px solid #f1e6df;
+  border-radius: 10px;
+  transition: all 0.25s ease;
+}
+
+.job-applications-page .search-box:focus-within {
+  border-color: #e9a58b;
+  box-shadow: 0 0 0 3px rgba(233, 165, 139, 0.12);
+}
+
+.job-applications-page .search-box > svg {
+  flex-shrink: 0;
+  font-size: 17px;
+  color: #b39b90;
+}
+
+.job-applications-page .search-box input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #493a35;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.job-applications-page .search-box input:focus {
+  outline: none;
+}
+
+.job-applications-page .search-box input::placeholder {
+  color: #9b8981;
+}
+
+/* =========================================
+   STATUS FILTER
+========================================= */
+
+.job-applications-page .filter-control {
+  display: flex;
+  align-items: center;
+  flex: 0 1 auto;
+  gap: 9px;
+  height: 44px;
+  padding: 0 12px;
+  background: #fffbf7;
+  border: 1px solid #f1e6df;
+  border-radius: 10px;
+  transition: all 0.25s ease;
+}
+
+.job-applications-page .filter-control > svg {
+  flex-shrink: 0;
+  color: #b39b90;
+  font-size: 15px;
+}
+
+.job-applications-page .filter-control select {
+  min-width: 110px;
+  max-width: 100%;
+  height: 100%;
+  padding-right: 5px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #493a35;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.job-applications-page .filter-control:focus-within {
+  border-color: #e9a58b;
+  box-shadow: 0 0 0 3px rgba(233, 165, 139, 0.12);
+}
+
+/* =========================================
+   SORT DROPDOWN
+========================================= */
+
+.job-applications-page .application-sort {
+  min-width: 145px;
+  max-width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #f1e6df;
+  border-radius: 10px;
+  background: #fffbf7;
+  color: #493a35;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.job-applications-page .application-sort:focus {
+  border-color: #e9a58b;
+  box-shadow: 0 0 0 3px rgba(233, 165, 139, 0.12);
+}
+
+/* =========================================
+   REFRESH BUTTON
+========================================= */
+
+.application-refresh {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff0e6;
+  color: #b76d52;
+  border: 1px solid #f1e6df;
+  border-radius: 10px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.application-refresh:hover:not(:disabled) {
+  background: #e9a58b;
+  border-color: #e9a58b;
+  color: #493a35;
+  transform: translateY(-2px);
+}
+
+.application-refresh:active {
+  transform: scale(0.95);
+}
+
+.application-refresh:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.refresh-spinning {
+  animation: applicationsSpin 0.8s linear infinite;
+}
+
+/* =========================================
+   APPLICATION LIST
+========================================= */
+
+.job-applications-page .application-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+/* =========================================
+   COLUMN HEADINGS
+========================================= */
+
+.application-list-heading {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 2fr)
+    minmax(110px, 1fr)
+    minmax(110px, 1fr)
+    90px;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  background: #fff7f1;
+  border: 1px solid #f1e6df;
+  border-radius: 10px;
+  color: #8e7c74;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.application-list-heading span:last-child {
+  text-align: center;
+}
+
+/* =========================================
+   INDIVIDUAL APPLICATION ROW
+========================================= */
+
+.job-applications-page .application-row {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 2fr)
+    minmax(110px, 1fr)
+    minmax(110px, 1fr)
+    90px;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  padding: 20px 18px;
+  background: #ffffff;
+  border: 1px solid #f1e6df;
+  border-radius: 13px;
+  box-shadow: 0 3px 10px rgba(92, 65, 52, 0.025);
+  animation: applicationsFadeUp 0.4s ease both;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.job-applications-page .application-row:hover {
+  background: #fffdfa;
+  border-color: #edc9b9;
+  box-shadow: 0 7px 20px rgba(92, 65, 52, 0.07);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   COMPANY INFORMATION
+========================================= */
+
+.application-company {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.application-company-avatar {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff0e6;
+  color: #b76d52;
+  border: 1px solid #f8e3d8;
+  border-radius: 12px;
+  font-size: 19px;
+  font-weight: 800;
+  transition: transform 0.25s ease;
+}
+
+.application-row:hover .application-company-avatar {
+  transform: scale(1.05);
+}
+
+.job-applications-page .company-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.job-applications-page .company-info h3 {
+  margin: 0;
+  color: #493a35;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.job-applications-page .company-info p {
+  margin: 4px 0 0;
+  color: #78665e;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.job-applications-page .company-info small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  color: #9b8981;
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.job-applications-page .company-info small svg {
+  flex-shrink: 0;
+  font-size: 12px;
+}
+
+/* =========================================
+   APPLICATION STATUS
+========================================= */
+
+.application-status {
+  display: flex;
+  align-items: center;
+}
+
+.job-applications-page .status-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 7px 11px;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Saved */
+
+.job-applications-page .status-pill.saved {
+  background: #f1edfb;
+  color: #7860ad;
+}
+
+/* Applied */
+
+.job-applications-page .status-pill.applied {
+  background: #edf4fb;
+  color: #426f9d;
+}
+
+/* Interviewing */
+
+.job-applications-page .status-pill.interviewing {
+  background: #fff4e7;
+  color: #98611e;
+}
+
+/* Offer */
+
+.job-applications-page .status-pill.offer {
+  background: #eaf6ef;
+  color: #367b54;
+}
+
+/* Rejected */
+
+.job-applications-page .status-pill.rejected {
+  background: #fff0f0;
+  color: #b34e4e;
+}
+
+/* =========================================
+   APPLICATION DATE
+========================================= */
+
+.job-applications-page .application-date {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #8e7c74;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.job-applications-page .application-date svg {
+  flex-shrink: 0;
+  color: #b39b90;
+  font-size: 14px;
+}
+
+/* =========================================
+   EDIT AND DELETE BUTTONS
+========================================= */
+
+.job-applications-page .application-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+}
+
+.job-applications-page .application-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.job-applications-page .application-actions .edit-button {
+  background: #fff0e6;
+  color: #b76d52;
+}
+
+.job-applications-page .application-actions .edit-button:hover {
+  background: #e9a58b;
+  color: #493a35;
+  transform: translateY(-2px);
+}
+
+.job-applications-page .application-actions .delete-button {
+  background: #fff0f0;
+  color: #c85e5e;
+}
+
+.job-applications-page .application-actions .delete-button:hover:not(:disabled) {
+  background: #c85e5e;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.job-applications-page .application-actions button:active {
+  transform: scale(0.93);
+}
+
+.job-applications-page .application-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.applications-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  padding: 35px 20px;
+  background: #fffbf7;
+  border: 1px dashed #eddbd1;
+  border-radius: 14px;
+  text-align: center;
+  animation: applicationsFadeUp 0.35s ease both;
+}
+
+.applications-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  margin-bottom: 18px;
+  border-radius: 20px;
+  background: #fff0e6;
+  color: #c47e62;
+  font-size: 30px;
+}
+
+.applications-empty-state h3 {
+  margin: 0 0 8px;
+  color: #493a35;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.applications-empty-state p {
+  max-width: 320px;
+  color: #9b8981;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.clear-filters-button {
+  margin-top: 18px;
+  padding: 10px 18px;
+  border: 1px solid #f1e6df;
+  border-radius: 9px;
+  background: #fff0e6;
+  color: #b76d52;
+  font-size: 12px;
+  font-weight: 700;
+  transition: all 0.25s ease;
+}
+
+.clear-filters-button:hover {
+  background: #e9a58b;
+  color: #493a35;
+}
+
+/* =========================================
+   LOADING SPINNER
+========================================= */
+
+.applications-spinner {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 20px;
+  border: 3px solid #f4e5dd;
+  border-top-color: #d9876c;
+  border-radius: 50%;
+  animation: applicationsSpin 0.8s linear infinite;
+}
+
+/* =========================================
+   ERROR MESSAGE
+========================================= */
+
+.application-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  background: #fff0f0;
+  border: 1px solid #f5d4d4;
+  border-radius: 10px;
+  color: #b34e4e;
+  font-size: 12px;
+  animation: applicationsFadeUp 0.3s ease both;
+}
+
+.application-error button {
+  padding: 7px 12px;
+  border: 1px solid #f5d4d4;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #b34e4e;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.applications-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid #f1e6df;
+}
+
+.applications-pagination button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 15px;
+  background: #ffffff;
+  border: 1px solid #f1e6df;
+  border-radius: 9px;
+  color: #78665e;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.applications-pagination button:hover:not(:disabled) {
+  background: #fff0e6;
+  border-color: #edc9b9;
+  color: #b76d52;
+  transform: translateY(-2px);
+}
+
+.applications-pagination button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.applications-pagination span {
+  color: #9b8981;
+  font-size: 11px;
+}
+
+.applications-pagination strong {
+  color: #493a35;
+}
+
+/* =========================================
+   RESPONSIVE - SMALL DESKTOP
+========================================= */
+
+@media (max-width: 1200px) {
+  .job-applications-page .applications-section {
+    padding: 22px;
+  }
+
+  .job-applications-page .application-row,
+  .application-list-heading {
+    gap: 12px;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .application-company-avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 17px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - TABLETS
+========================================= */
+
+@media (max-width: 1000px) {
+  .application-list-heading {
+    display: none;
+  }
+
+  .job-applications-page .application-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .application-company {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .application-status {
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: flex-end;
+  }
+
+  .job-applications-page .application-date {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .job-applications-page .application-actions {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .job-applications-page .search-box {
+    flex-basis: 100%;
+  }
+
+  .job-applications-page .filter-control,
+  .job-applications-page .application-sort {
+    flex: 1;
+  }
+
+  .job-applications-page .filter-control select {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .job-applications-page .applications-section {
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .applications-section-header {
+    margin-bottom: 20px;
+  }
+
+  .applications-section-header h2 {
+    font-size: 17px;
+    gap: 8px;
+  }
+
+  .applications-section-header p {
+    font-size: 11px;
+  }
+
+  .applications-heading-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 17px;
+  }
+
+  .job-applications-page .application-filters {
+    gap: 9px;
+    margin-bottom: 20px;
+  }
+
+  .job-applications-page .application-row {
+    padding: 14px;
+    gap: 13px;
+  }
+
+  .application-company {
+    gap: 10px;
+  }
+
+  .application-company-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 15px;
+    border-radius: 9px;
+  }
+
+  .job-applications-page .company-info h3 {
+    font-size: 13px;
+  }
+
+  .job-applications-page .company-info p {
+    font-size: 11px;
+  }
+
+  .job-applications-page .company-info small {
+    font-size: 10px;
+  }
+
+  .job-applications-page .status-pill {
+    padding: 6px 8px;
+    font-size: 9px;
+  }
+
+  .job-applications-page .application-date {
+    font-size: 10px;
+  }
+
+  .job-applications-page .application-actions button {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+
+  .applications-pagination {
+    gap: 9px;
+  }
+
+  .applications-pagination button {
+    padding: 9px 11px;
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .job-applications-page .applications-section {
+    padding: 12px;
+  }
+
+  .job-applications-page .application-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .application-company {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .application-status {
+    grid-column: 1;
+    grid-row: 2;
+    justify-content: flex-start;
+  }
+
+  .job-applications-page .application-date {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .job-applications-page .application-actions {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .job-applications-page .application-sort {
+    min-width: 0;
+  }
+}
+
+/* =========================================
+   KEYBOARD ACCESSIBILITY
+========================================= */
+
+.job-applications-page button:focus-visible,
+.job-applications-page select:focus-visible {
+  outline: 2px solid #d9876c;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .job-applications-page,
+  .job-applications-page *,
+  .job-applications-page *::before,
+  .job-applications-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
