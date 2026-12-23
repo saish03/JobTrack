@@ -937,3 +937,103 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* SAGE & IVORY - FINAL COLOUR OVERRIDE */
+
+.job-applications-page .applications-section {
+  background: #FAFAF4 !important;
+  border-color: #DCE2D5 !important;
+  color: #303C32 !important;
+}
+
+.job-applications-page .applications-section-header h2 {
+  color: #303C32 !important;
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-weight: 500 !important;
+}
+
+.job-applications-page .applications-section-header p {
+  color: #647164 !important;
+}
+
+.job-applications-page .application-count,
+.job-applications-page .applications-heading-icon,
+.job-applications-page .application-company-avatar,
+.job-applications-page .application-refresh,
+.job-applications-page .edit-button {
+  background: #D5DFD0 !important;
+  color: #526B50 !important;
+  border-color: #C4D2BE !important;
+}
+
+.job-applications-page .search-box,
+.job-applications-page .filter-control,
+.job-applications-page .application-sort {
+  background: #EEF0E7 !important;
+  border-color: #DCE2D5 !important;
+  color: #303C32 !important;
+}
+
+.job-applications-page input,
+.job-applications-page select {
+  color: #303C32 !important;
+}
+
+.job-applications-page .search-box svg,
+.job-applications-page .filter-control svg {
+  color: #647164 !important;
+}
+
+.job-applications-page .application-list-heading {
+  background: #E0E8DA !important;
+  border-color: #D5DFD0 !important;
+  color: #526B50 !important;
+}
+
+.job-applications-page .application-row {
+  background: #FAFAF4 !important;
+  border-color: #DCE2D5 !important;
+  box-shadow: 0 4px 15px rgba(48,60,50,0.04) !important;
+}
+
+.job-applications-page .application-row:hover {
+  background: #EEF3E9 !important;
+  border-color: #849B80 !important;
+}
+
+.job-applications-page .company-info h3 {
+  color: #303C32 !important;
+}
+
+.job-applications-page .company-info p,
+.job-applications-page .company-info small,
+.job-applications-page .application-date {
+  color: #647164 !important;
+}
+
+.job-applications-page .application-date svg {
+  color: #849B80 !important;
+}
+
+.job-applications-page .edit-button:hover,
+.job-applications-page .application-refresh:hover {
+  background: #526B50 !important;
+  color: #FFFFFF !important;
+}
+
+.job-applications-page .delete-button {
+  background: #F3E2E2 !important;
+  color: #AD6262 !important;
+}
+
+.job-applications-page .applications-empty-icon {
+  background: #D5DFD0 !important;
+  color: #526B50 !important;
+}
+
+.job-applications-page .applications-pagination button {
+  background: #EEF0E7 !important;
+  border-color: #DCE2D5 !important;
+  color: #526B50 !important;
+}
+

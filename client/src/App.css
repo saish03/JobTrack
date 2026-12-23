@@ -1709,3 +1709,1086 @@ textarea:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* APPLICATION MODAL — responsive layout correction */
+/* A transformed ancestor makes fixed overlays relative to that ancestor. */
+.app-container { animation: fadeIn 0.5s ease both; transform: none; }
+.applications-container { animation: fadeIn 0.4s ease both; transform: none; }
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 9999;
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px; overflow: hidden;
+}
+.modal-overlay > :is(div, section, article, form) {
+  width: min(100%, 760px); min-width: 0;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto; overscroll-behavior: contain;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 18px; padding: 24px;
+  box-shadow: 0 20px 60px rgba(40,30,25,.2);
+  animation: modalAppear .25s ease both;
+}
+.modal-overlay .modal-header { gap: 12px; margin-bottom: 20px; }
+.modal-overlay form, .modal-overlay .form-grid, .modal-overlay .application-form {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px 18px;
+}
+.modal-overlay form > :not(.form-group),
+.modal-overlay .application-form > :not(.form-group),
+.modal-overlay .form-grid > :not(.form-group),
+.modal-overlay .form-group:has(textarea),
+.modal-overlay .form-group:has(input[name="jobUrl"]),
+.modal-overlay .full-width { grid-column: 1 / -1; }
+.modal-overlay .form-group { margin: 0; min-width: 0; }
+.modal-overlay .form-group label { font-size: 12px; }
+.modal-overlay .form-group :is(input,select,textarea) { min-width: 0; font-size: 14px; padding: 10px 12px; }
+.modal-overlay .form-group textarea { min-height: 75px; }
+.modal-overlay :is(.form-actions,.modal-footer,.modal-actions,.form-buttons) {
+  grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: flex-end;
+  gap: 10px; padding-top: 16px; margin-top: 4px; border-top: 1px solid var(--border);
+}
+.modal-overlay form button, .modal-overlay :is(.form-actions,.modal-footer,.modal-actions,.form-buttons) button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 18px; min-height: 42px; border: 1px solid var(--border);
+  border-radius: 10px; background: var(--primary-light); color: var(--text);
+  font-size: 13px; font-weight: 700;
+}
+.modal-overlay button[type="submit"] { background: #a95238; color: white; border-color: #a95238; }
+.modal-overlay button[type="submit"]:hover:not(:disabled) { background: #91432d; }
+body:has(.modal-overlay) { overflow: hidden; }
+@media (max-width: 600px) {
+  .modal-overlay { padding: 12px; }
+  .modal-overlay > :is(div,section,article,form) {
+    padding: 18px; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px);
+  }
+  .modal-overlay form, .modal-overlay .form-grid, .modal-overlay .application-form { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .modal-overlay .form-group :is(input,select,textarea) { font-size: 16px; }
+  .modal-overlay :is(.form-actions,.modal-footer,.modal-actions,.form-buttons) button { flex: 1 1 auto; }
+}
+/* =========================================
+   JOBTRACK - SAGE & IVORY DASHBOARD
+========================================= */
+
+:root {
+  --background: #EEF0E7;
+  --surface: #FAFAF4;
+  --primary: #849B80;
+  --primary-dark: #526B50;
+  --primary-light: #D5DFD0;
+  --text: #303C32;
+  --muted: #647164;
+  --border: #DCE2D5;
+  --green: #659477;
+  --red: #B96C6C;
+  --orange: #C5A36D;
+  --blue: #829DB5;
+  --purple: #A59BBE;
+  --shadow: 0 4px 20px rgba(48, 60, 50, 0.05);
+  --shadow-hover: 0 12px 32px rgba(48, 60, 50, 0.11);
+  --font-heading: 'Playfair Display', Georgia, serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-size: 14px;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 228px;
+  min-width: 228px;
+  background: #F6F7F0;
+  padding: 28px 17px;
+  overflow-y: auto;
+}
+
+.logo h2 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 25px;
+}
+
+.logo-icon {
+  border-radius: 50%;
+}
+
+.sidebar-link {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.sidebar-link.active {
+  background: var(--primary-light);
+  color: #354E36;
+}
+
+.main-content {
+  padding: 28px clamp(20px, 3vw, 42px);
+}
+
+.topbar {
+  margin-bottom: 21px;
+}
+
+.topbar h1 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 25px;
+}
+
+/* PRIMARY BUTTONS */
+
+.add-application-button,
+.auth-submit-btn,
+.career-primary {
+  background: var(--primary-dark);
+  color: white;
+  box-shadow: 0 5px 14px #303c3214;
+}
+
+.add-application-button:hover,
+.auth-submit-btn:hover:not(:disabled),
+.career-primary:hover {
+  background: #40583E;
+}
+
+/* DASHBOARD GREETING */
+
+.career-dashboard {
+  color: var(--text);
+}
+
+.career-greeting {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 18px 0 28px;
+}
+
+.career-date {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 9px;
+}
+
+.career-greeting h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 3.5vw, 48px);
+  line-height: 1.18;
+  font-weight: 500;
+  letter-spacing: -1.8px;
+  overflow-wrap: anywhere;
+}
+
+.career-greeting h2 em {
+  color: var(--primary-dark);
+  font-weight: 400;
+}
+
+.career-greeting p:last-child {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* SEARCH */
+
+.career-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 11px 13px;
+  border-radius: 12px;
+  min-width: 0;
+  width: 240px;
+  color: var(--muted);
+}
+
+.career-search input {
+  background: none;
+  border: 0;
+  min-width: 0;
+  width: 100%;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.career-search:focus-within {
+  outline: 2px solid var(--primary);
+}
+
+/* BENTO GRID */
+
+.career-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.career-card {
+  min-width: 0;
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 21px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+  animation: careerReveal 0.5s ease backwards;
+  transition: box-shadow 0.25s ease,
+              border-color 0.25s ease;
+}
+
+.career-card:hover {
+  box-shadow: var(--shadow-hover);
+  border-color: #C6D2C0;
+}
+
+.career-card:nth-child(2n) {
+  animation-delay: 0.06s;
+}
+
+.career-card:nth-child(3n) {
+  animation-delay: 0.12s;
+}
+
+.career-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.career-card-heading h3 {
+  font-family: var(--font-heading);
+  font-size: 21px;
+  line-height: 1.25;
+  font-weight: 500;
+}
+
+.career-card-heading > svg {
+  flex-shrink: 0;
+  color: var(--primary-dark);
+  font-size: 17px;
+}
+
+.career-card-heading p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.career-card-heading .view-all-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+/* TODAY'S FOCUS */
+
+.career-focus {
+  grid-column: span 5;
+  background: #D9E3D3;
+  overflow: hidden;
+  min-height: 262px;
+}
+
+.career-focus-content {
+  position: relative;
+  z-index: 1;
+  max-width: 75%;
+}
+
+.career-eyebrow {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #526B50;
+  margin-bottom: 18px;
+}
+
+.career-focus h3 {
+  font: 500 clamp(26px, 2.8vw, 35px)/1.16
+        var(--font-heading);
+  letter-spacing: -0.6px;
+  color: #304534;
+  margin-bottom: 12px;
+}
+
+.career-focus p {
+  font-size: 12px;
+  line-height: 1.6;
+  max-width: 230px;
+  color: #455D47;
+  margin-bottom: 20px;
+}
+
+.career-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 15px;
+  border: 0;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 11px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.career-primary:hover {
+  transform: translateY(-2px);
+}
+
+/* ABSTRACT LANDSCAPE */
+
+.career-focus-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 88% 25%,
+    #F9F5DC 0 10%,
+    transparent 10.5%
+  );
+}
+
+.career-focus-art span {
+  position: absolute;
+  bottom: -100px;
+  right: -80px;
+  width: 260px;
+  height: 245px;
+  border-radius: 55% 55% 0 0;
+  background: #9CB298;
+  transform: rotate(-34deg);
+}
+
+.career-focus-art span:nth-child(2) {
+  right: -125px;
+  bottom: -127px;
+  background: #6F8A70;
+  transform: rotate(-42deg);
+}
+
+.career-focus-art span:nth-child(3) {
+  right: -12px;
+  bottom: -172px;
+  background: #B4C5A9;
+  transform: rotate(-20deg);
+}
+
+/* CAREER OVERVIEW */
+
+.career-overview {
+  grid-column: span 4;
+}
+
+.career-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.career-metric {
+  background: #EFF2E9;
+  padding: 14px 11px;
+  border-radius: 12px;
+  min-width: 0;
+}
+
+.career-metric span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.career-metric span svg {
+  flex-shrink: 0;
+  width: 13px;
+}
+
+.career-metric strong {
+  display: block;
+  margin-top: 8px;
+  font: 500 clamp(24px, 2.5vw, 33px)/1
+        var(--font-heading);
+  overflow-wrap: anywhere;
+}
+
+/* WEEKLY GOALS */
+
+.career-goal {
+  grid-column: span 3;
+  text-align: center;
+}
+
+.career-goal p {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 13px 0;
+}
+
+.career-ring {
+  height: 115px;
+  width: 115px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 0 auto;
+  background: conic-gradient(
+    var(--primary-dark) var(--progress),
+    #E2E8DB 0
+  );
+  animation: careerReveal 0.6s ease backwards;
+}
+
+.career-ring > div {
+  width: 94px;
+  height: 94px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.career-ring strong {
+  font: 500 25px var(--font-heading);
+}
+
+.career-ring small {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.career-ring span {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.career-goal-setting {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.career-goal-setting input {
+  width: 61px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #EFF2E9;
+  color: var(--text);
+}
+
+/* APPLICATION ACTIVITY */
+
+.career-activity {
+  grid-column: span 7;
+}
+
+.career-chart {
+  height: 200px;
+  width: 100%;
+}
+
+.career-period {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  background: #EFF2E9;
+  border-radius: 8px;
+}
+
+.career-period button {
+  border: 0;
+  background: transparent;
+  border-radius: 6px;
+  font-size: 11px;
+  padding: 6px 10px;
+  color: var(--muted);
+}
+
+.career-period button.active {
+  background: var(--surface);
+  color: var(--primary-dark);
+  box-shadow: 0 1px 4px #303c3215;
+}
+
+/* FOLLOW-UP CALENDAR */
+
+.career-followups {
+  grid-column: span 5;
+}
+
+.career-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.career-week button {
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: #EFF2E9;
+  padding: 9px 2px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+}
+
+.career-week button span {
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.career-week button strong {
+  font-size: 14px;
+}
+
+.career-week button i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.career-week button i.has-reminder {
+  background: #B8834E;
+}
+
+.career-week button.selected {
+  background: var(--primary-dark);
+  color: white;
+}
+
+.career-week button.selected span {
+  color: #EBF0E8;
+}
+
+.career-calendar-date {
+  margin: 16px 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.career-schedule {
+  max-height: 124px;
+  overflow-y: auto;
+  min-height: 45px;
+}
+
+.career-schedule > p {
+  font-size: 11px;
+  color: var(--muted);
+  padding: 8px 0;
+}
+
+.career-schedule-item {
+  display: flex;
+  gap: 10px;
+  padding: 9px 0;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.career-schedule-item svg {
+  color: var(--primary-dark);
+  flex-shrink: 0;
+}
+
+.career-schedule-item strong,
+.career-schedule-item span {
+  display: block;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.career-schedule-item span {
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.career-overdue {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #F5E5DF;
+  color: #914F49;
+  border: 0;
+  padding: 9px 11px;
+  border-radius: 8px;
+  font-size: 11px;
+  margin-top: 12px;
+}
+
+/* DONUT CHART */
+
+.career-breakdown {
+  grid-column: span 4;
+}
+
+.career-donut {
+  position: relative;
+  height: 150px;
+  display: grid;
+  place-items: center;
+}
+
+.career-donut-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.career-donut-label strong {
+  font: 500 29px var(--font-heading);
+}
+
+.career-donut-label span {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.career-empty-ring {
+  width: 126px;
+  height: 126px;
+  border: 18px solid #E2E8DB;
+  border-radius: 50%;
+}
+
+.career-legend {
+  display: grid;
+  gap: 9px;
+  margin-top: 10px;
+}
+
+.career-legend > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+}
+
+.career-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.career-legend strong {
+  margin-left: auto;
+  font-weight: 600;
+}
+
+/* RECENT APPLICATIONS */
+
+.career-recent {
+  grid-column: span 8;
+}
+
+.career-recent .recent-item {
+  padding: 12px 0;
+}
+
+.career-recent .recent-item-info h4 {
+  font-size: 13px;
+}
+
+.career-recent .recent-item-info p {
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.career-recent .status-badge {
+  font-size: 10px;
+}
+
+/* ACTIVITY HEATMAP */
+
+.career-heatmap {
+  grid-column: 1 / -1;
+}
+
+.career-heat-scroll {
+  overflow-x: auto;
+}
+
+.career-heat-layout {
+  display: grid;
+  grid-template-columns: 19px minmax(280px, 1fr);
+  gap: 7px;
+  max-width: 640px;
+}
+
+.career-heat-days {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  gap: 4px;
+  color: var(--muted);
+  font-size: 9px;
+  text-align: center;
+  align-items: center;
+}
+
+.career-heat-grid {
+  display: grid;
+  grid-template-rows: repeat(7, 14px);
+  grid-auto-flow: column;
+  grid-template-columns: repeat(12, minmax(14px, 1fr));
+  gap: 4px;
+}
+
+.career-heat-cell {
+  border-radius: 3px;
+  background: #E5EADD;
+  transition: background 0.3s;
+}
+
+.career-heat-cell.level-1 {
+  background: #C6D7BE;
+}
+
+.career-heat-cell.level-2 {
+  background: #A4BD9A;
+}
+
+.career-heat-cell.level-3 {
+  background: #789873;
+}
+
+.career-heat-cell.level-4 {
+  background: #526B50;
+}
+
+.career-heat-cell.level-future {
+  background: transparent;
+  border: 1px dashed #E0E5D8;
+}
+
+.career-heat-legend {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  align-items: center;
+  margin-top: 12px;
+  font-size: 10px;
+  color: var(--muted);
+  max-width: 640px;
+}
+
+.career-heat-legend i {
+  width: 12px;
+  height: 12px;
+}
+
+/* AUTHENTICATION AND MODAL THEME */
+
+.auth-page {
+  background:
+    radial-gradient(
+      ellipse at 5% 10%,
+      #D5DFD0 0,
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 100% 100%,
+      #DDE4D5 0,
+      transparent 42%
+    ),
+    var(--background);
+}
+
+.auth-card {
+  background: var(--surface);
+  box-shadow: var(--shadow-hover);
+}
+
+.auth-brand h1,
+.auth-heading h2,
+.modal-header h2,
+.settings-card h2,
+.profile-card h2 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+}
+
+.auth-heading h2 {
+  font-size: 28px;
+}
+
+.modal-overlay {
+  background: rgba(30, 45, 33, 0.45);
+}
+
+.modal-overlay button[type="submit"] {
+  background: var(--primary-dark);
+  color: white;
+}
+
+.modal-overlay button[type="submit"]:hover:not(:disabled) {
+  background: #40583E;
+}
+
+/* LOADING SKELETON */
+
+.career-skeleton {
+  color: var(--muted);
+  display: grid;
+  gap: 16px;
+}
+
+.career-skeleton div {
+  min-height: 130px;
+  border-radius: 18px;
+  background: linear-gradient(
+    90deg,
+    #E1E6DA,
+    #F8F9F4,
+    #E1E6DA
+  );
+  background-size: 200% 100%;
+  animation: careerShimmer 1.5s linear infinite;
+}
+
+/* ANIMATIONS */
+
+@keyframes careerReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes careerShimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* RESPONSIVE TABLETS */
+
+@media (max-width: 1250px) {
+  .career-focus,
+  .career-overview {
+    grid-column: span 6;
+  }
+
+  .career-goal {
+    grid-column: span 4;
+  }
+
+  .career-activity {
+    grid-column: span 8;
+  }
+
+  .career-followups,
+  .career-breakdown {
+    grid-column: span 6;
+  }
+
+  .career-recent {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    width: 200px;
+    min-width: 200px;
+  }
+
+  .career-grid {
+    gap: 12px;
+  }
+
+  .career-card {
+    padding: 17px;
+  }
+
+  .career-focus,
+  .career-overview,
+  .career-goal,
+  .career-activity,
+  .career-followups,
+  .career-breakdown {
+    grid-column: span 12;
+  }
+
+  .career-greeting {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .career-search {
+    width: 100%;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    padding: 15px;
+    overflow: visible;
+  }
+
+  .main-content {
+    padding: 20px 16px;
+  }
+
+  .career-greeting h2 {
+    font-size: 34px;
+  }
+
+  .career-focus-content {
+    max-width: 82%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .career-card,
+  .career-ring,
+  .career-skeleton div {
+    animation: none !important;
+  }
+}
+
+/* END OF SAGE & IVORY DASHBOARD */
+/* =========================================
+   SAGE & IVORY - APPLICATION MODAL
+========================================= */
+
+.modal-overlay {
+  background: rgba(30, 45, 33, 0.45);
+}
+
+.modal-overlay .application-modal {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-hover);
+}
+
+.modal-overlay .modal-header {
+  border-bottom-color: var(--border);
+}
+
+.modal-overlay .modal-header h2 {
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: 25px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.modal-overlay .modal-header p {
+  color: var(--muted);
+}
+
+.modal-overlay .form-group label {
+  color: var(--text);
+}
+
+.modal-overlay .form-group input,
+.modal-overlay .form-group select,
+.modal-overlay .form-group textarea {
+  background: var(--background);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.modal-overlay .form-group input::placeholder,
+.modal-overlay .form-group textarea::placeholder {
+  color: var(--muted);
+}
+
+.modal-overlay .form-group input:focus,
+.modal-overlay .form-group select:focus,
+.modal-overlay .form-group textarea:focus {
+  background: var(--surface);
+  border-color: var(--primary-dark);
+  box-shadow: 0 0 0 3px rgba(132, 155, 128, 0.15);
+}
+
+.modal-overlay .close-button {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  border-color: var(--border);
+}
+
+.modal-overlay .close-button:hover {
+  background: var(--primary-dark);
+  color: #ffffff;
+}
+
+.modal-overlay .modal-actions {
+  border-top-color: var(--border);
+}
+
+.modal-overlay .cancel-button {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  border: 1px solid var(--border);
+}
+
+.modal-overlay .cancel-button:hover {
+  background: #BCCEB6;
+  color: var(--text);
+}
+
+.modal-overlay .add-button,
+.modal-overlay button[type="submit"] {
+  background: var(--primary-dark);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 4px 14px rgba(82, 107, 80, 0.17);
+}
+
+.modal-overlay .add-button:hover:not(:disabled),
+.modal-overlay button[type="submit"]:hover:not(:disabled) {
+  background: #40583E;
+}
+
+.modal-overlay .form-error {
+  padding: 12px 14px;
+  margin-top: 12px;
+  background: #F5E1E1;
+  border: 1px solid #E1B6B6;
+  color: #A25353;
+  border-radius: 9px;
+  font-size: 12px;
+}

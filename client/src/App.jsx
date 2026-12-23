@@ -1,5 +1,4 @@
-
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import {
   FiGrid,
@@ -14,7 +13,9 @@ import {
   FiUser,
   FiCheckCircle,
   FiAlertCircle,
-  FiSave,
+  FiSearch,
+  FiSun,
+  FiTarget,
   FiLogOut,
 } from "react-icons/fi";
 
@@ -45,16 +46,174 @@ import ApplicationForm from "./components/ApplicationForm";
 import ApplicationsList from "./components/ApplicationsList";
 import Auth from "./components/Auth";
 
-const COLORS = [
-  "#e9a58b",
-  "#83a9d2",
-  "#e6a45e",
-  "#6eae8a",
-  "#dc7777",
-];
+/* Dashboard-specific helpers. Dates from date-only fields are stored as ISO dates. */
+const dateKey = (value) => {
+  if (!value) return "";
+  if (typeof value === "string" && /^\d{4}-\d{2}-\d{2}/.test(value)) {
+    return value.slice(0, 10);
+  }
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, "0"), String(date.getDate()).padStart(2, "0")].join("-");
+};
+
+const shiftDate = (date, days) => {
+  const result = new Date(date);
+  result.setDate(result.getDate() + days);
+  return result;
+};
+
+const STATUS_COLORS = {
+  Saved: "#A59BBE",
+  Applied: "#829DB5",
+  Interviewing: "#C5A36D",
+  Offer: "#659477",
+  Rejected: "#C77C7C",
+};
+
+function CareerDashboard({ user, applications, stats, loading, onNavigate, onAdd }) {
+  const today = new Date();
+  const todayKey = dateKey(today);
+  const firstName = user.name?.trim().split(/\s+/)[0] || "there";
+  const goalKey = "jobtrack-weekly-goal:" + (user._id || user.id || user.email || user.name);
+  const [goal, setGoal] = useState(() => {
+    try {
+      const saved = Number(localStorage.getItem(goalKey));
+      return Number.isInteger(saved) && saved >= 1 && saved <= 100 ? saved : 5;
+    } catch { return 5; }
+  });
+  const [period, setPeriod] = useState(7);
+  const [selectedDate, setSelectedDate] = useState(todayKey);
+  const [search, setSearch] = useState("");
+  const submitted = applications.filter((a) => a.status !== "Saved");
+  const dates = Array.from({length: period}, (_, i) => shiftDate(today, i - period + 1));
+  const activity = dates.map((date) => ({
+    day: date.toLocaleDateString("en-IN", { day: "numeric", month: "short" }),
+    count: submitted.filter((a) => dateKey(a.appliedDate || a.createdAt) === dateKey(date)).length,
+  }));
+  const weekStart = shiftDate(today, -((today.getDay() + 6) % 7));
+  const weeklyCount = submitted.filter((a) => {
+    const key = dateKey(a.appliedDate || a.createdAt);
+    return key >= dateKey(weekStart) && key <= todayKey;
+  }).length;
+  const progress = Math.min(100, Math.round(weeklyCount / goal * 100));
+  const reminders = applications.filter((a) => a.followUpDate && !["Offer", "Rejected"].includes(a.status))
+    .sort((a, b) => dateKey(a.followUpDate).localeCompare(dateKey(b.followUpDate)));
+  const overdue = reminders.filter((a) => dateKey(a.followUpDate) < todayKey);
+  const dueToday = reminders.filter((a) => dateKey(a.followUpDate) === todayKey);
+  const selectedReminders = reminders.filter((a) => dateKey(a.followUpDate) === selectedDate);
+  const weekDays = Array.from({length: 7}, (_, i) => shiftDate(weekStart, i));
+  const heatEnd = shiftDate(weekStart, 6);
+  const heat = Array.from({length: 84}, (_, i) => {
+    const day = shiftDate(heatEnd, i - 83);
+    const key = dateKey(day);
+    return { key, count: submitted.filter((a) => dateKey(a.appliedDate || a.createdAt) === key).length, future: key > todayKey };
+  });
+  const statuses = [
+    {name:"Saved", value: stats.saved || 0},
+    {name:"Applied", value: stats.applied || 0},
+    {name:"Interviewing", value: stats.interviewing || 0},
+    {name:"Offer", value: stats.offers || 0},
+    {name:"Rejected", value: stats.rejected || 0},
+  ];
+  const recent = [...applications].sort((a,b) => new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0));
+  const filtered = recent.filter((a) => [a.company, a.role, a.location, a.status].some(v => String(v || "").toLowerCase().includes(search.trim().toLowerCase())));
+  const hour = today.getHours();
+  const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+
+  const saveGoal = (value) => {
+    const next = Number(value);
+    if (!Number.isInteger(next) || next < 1 || next > 100) return;
+    setGoal(next);
+    try { localStorage.setItem(goalKey, String(next)); } catch { /* session-only preference */ }
+  };
+
+  if (loading) return <div className="career-skeleton" role="status" aria-live="polite">Loading your career workspace…<div/><div/><div/></div>;
+
+  return (
+    <div className="career-dashboard">
+      <div className="career-greeting">
+        <div>
+          <p className="career-date">{today.toLocaleDateString("en-IN", {weekday:"long", day:"numeric", month:"long", year:"numeric"})}</p>
+          <h2>{greeting}, <em>{firstName}.</em></h2>
+          <p>Here is your job search at a glance.</p>
+        </div>
+        <label className="career-search"><FiSearch/><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Find an application" aria-label="Search recent applications"/></label>
+      </div>
+      <section className="career-grid">
+        <article className="career-card career-focus">
+          <div className="career-focus-art" aria-hidden="true"><span/><span/><span/></div>
+          <div className="career-focus-content">
+            <span className="career-eyebrow"><FiSun/> Today's focus</span>
+            <h3>{overdue.length ? "Time to reconnect." : dueToday.length ? "Stay one step ahead." : "Make room for your next opportunity."}</h3>
+            <p>{overdue.length ? `${overdue.length} overdue follow-up${overdue.length === 1 ? "" : "s"} to review.` : dueToday.length ? `${dueToday.length} follow-up${dueToday.length === 1 ? "" : "s"} due today.` : "Keep your applications organized as you explore new roles."}</p>
+            <button className="career-primary" onClick={overdue.length || dueToday.length ? () => onNavigate("Follow-ups") : onAdd}>{overdue.length || dueToday.length ? "Review follow-ups" : "Add an application"} <FiArrowUpRight/></button>
+          </div>
+        </article>
+
+        <article className="career-card career-overview">
+          <div className="career-card-heading"><h3>Career overview</h3><FiBriefcase/></div>
+          <div className="career-stat-grid">
+            {[
+              ["Applications", stats.total || 0, <FiBriefcase/>],
+              ["Interviewing", stats.interviewing || 0, <FiCalendar/>],
+              ["Offers", stats.offers || 0, <FiCheckCircle/>],
+              ["Response rate", `${stats.responseRate || 0}%`, <FiArrowUpRight/>],
+            ].map(([label, value, icon]) => <div key={label} className="career-metric"><span>{icon}{label}</span><strong>{value}</strong></div>)}
+          </div>
+        </article>
+
+        <article className="career-card career-goal">
+          <div className="career-card-heading"><h3>Weekly goal</h3><FiTarget/></div>
+          <div className="career-ring" style={{"--progress": progress + "%"}}><div><strong>{weeklyCount}<small>/{goal}</small></strong><span>submitted</span></div></div>
+          <p>{weeklyCount >= goal ? "Weekly target reached!" : `${goal - weeklyCount} more to reach your target.`}</p>
+          <label className="career-goal-setting">Target per week <input type="number" min="1" max="100" defaultValue={goal} onBlur={e => { const n = Number(e.target.value); if (Number.isInteger(n) && n >= 1 && n <= 100) saveGoal(n); else e.target.value = goal; }} onKeyDown={e => { if (e.key === "Enter") e.currentTarget.blur(); }}/></label>
+        </article>
+
+        <article className="career-card career-activity">
+          <div className="career-card-heading"><div><h3>Application activity</h3><p>Submitted applications by date</p></div><div className="career-period">{[7,30].map(n => <button type="button" key={n} className={period === n ? "active" : ""} onClick={() => setPeriod(n)} aria-pressed={period === n}>{n}d</button>)}</div></div>
+          <div className="career-chart"><ResponsiveContainer width="100%" height="100%"><BarChart data={activity}><CartesianGrid vertical={false} stroke="#DCE2D5" strokeDasharray="3 5"/><XAxis dataKey="day" tick={{fontSize:10, fill:"#60765C"}} tickLine={false} axisLine={false} minTickGap={15}/><YAxis allowDecimals={false} tick={{fontSize:10,fill:"#60765C"}} axisLine={false} tickLine={false} width={30}/><Tooltip cursor={{fill:"#D5DFD0",opacity:0.3}}/><Bar dataKey="count" name="Applications" fill="#849B80" radius={[6,6,2,2]} animationDuration={650}/></BarChart></ResponsiveContainer></div>
+        </article>
+
+        <article className="career-card career-followups">
+          <div className="career-card-heading"><h3>Follow-up calendar</h3><button className="view-all-button" onClick={() => onNavigate("Follow-ups")}>See all <FiArrowUpRight/></button></div>
+          <div className="career-week">{weekDays.map(d => {
+            const key = dateKey(d);
+            const hasReminder = reminders.some(a => dateKey(a.followUpDate) === key);
+            return <button key={key} className={key === selectedDate ? "selected" : ""} onClick={() => setSelectedDate(key)} aria-pressed={key === selectedDate} aria-label={d.toLocaleDateString("en-IN",{dateStyle:"full"})}><span>{d.toLocaleDateString("en-IN",{weekday:"short"})}</span><strong>{d.getDate()}</strong><i className={hasReminder ? "has-reminder" : ""}/></button>;
+          })}</div>
+          <p className="career-calendar-date">{new Date(selectedDate + "T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"long"})}</p>
+          <div className="career-schedule">{selectedReminders.length ? selectedReminders.map(a => <div key={a._id} className="career-schedule-item"><FiClock/><div><strong>{a.company}</strong><span>{a.role}</span></div></div>) : <p>No follow-ups scheduled for this day.</p>}</div>
+          {overdue.length > 0 && <button className="career-overdue" onClick={() => onNavigate("Follow-ups")}><FiAlertCircle/> {overdue.length} overdue · Review</button>}
+        </article>
+
+        <article className="career-card career-breakdown">
+          <div className="career-card-heading"><h3>Application status</h3><button className="view-all-button" onClick={() => onNavigate("Analytics")}>Analytics <FiArrowUpRight/></button></div>
+          <div className="career-donut">{stats.total > 0 ? <ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={statuses.filter(s=>s.value>0)} dataKey="value" nameKey="name" innerRadius="64%" outerRadius="91%" paddingAngle={3} stroke="none">{statuses.filter(s=>s.value>0).map(s=><Cell key={s.name} fill={STATUS_COLORS[s.name]}/>)}</Pie><Tooltip/></PieChart></ResponsiveContainer> : <div className="career-empty-ring"/>}<div className="career-donut-label"><strong>{stats.total || 0}</strong><span>Total</span></div></div>
+          <div className="career-legend">{statuses.map(s=><div key={s.name}><i style={{background:STATUS_COLORS[s.name]}}/><span>{s.name}</span><strong>{s.value}</strong></div>)}</div>
+        </article>
+
+        <article className="career-card career-recent">
+          <div className="career-card-heading"><h3>{search.trim() ? "Search results" : "Recently updated"}</h3><button className="view-all-button" onClick={() => onNavigate("My Applications")}>View all <FiArrowUpRight/></button></div>
+          <div className="recent-list">{filtered.slice(0,6).map(a => <div className="recent-item" key={a._id}><div className="company-avatar">{a.company?.charAt(0)?.toUpperCase() || "?"}</div><div className="recent-item-info"><h4>{a.company}</h4><p>{a.role}</p></div><span className={`status-badge ${a.status?.toLowerCase()}`}>{a.status}</span></div>)}</div>
+          {!filtered.length && <div className="empty-state"><FiBriefcase/><h3>{search ? "No matching applications" : "No applications yet"}</h3><p>{search ? "Try another company or role." : "Add an application to begin."}</p></div>}
+        </article>
+
+        <article className="career-card career-heatmap">
+          <div className="career-card-heading"><div><h3>Consistency calendar</h3><p>Submitted applications across the last 12 calendar weeks</p></div><FiCalendar/></div>
+          <div className="career-heat-scroll"><div className="career-heat-layout"><div className="career-heat-days">{["M","T","W","T","F","S","S"].map((d,i)=><span key={i}>{d}</span>)}</div><div className="career-heat-grid">{heat.map(day=><div key={day.key} className={`career-heat-cell level-${day.future ? "future" : Math.min(day.count,4)}`} title={`${day.key}: ${day.future ? "Future date" : day.count + " submitted"}`} aria-label={`${day.key}: ${day.future ? "Future date" : day.count + " submitted"}`}/>)}</div></div></div>
+          <div className="career-heat-legend"><span>Less</span>{[0,1,2,3,4].map(n=><i key={n} className={`career-heat-cell level-${n}`}/>)}<span>More</span></div>
+        </article>
+      </section>
+    </div>
+  );
+}
+
+
 
 function App() {
   const [user, setUser] = useState(null);
+  const requestVersion = useRef(0);
   const [authLoading, setAuthLoading] = useState(true);
   const [logoutLoading, setLogoutLoading] = useState(false);
 
@@ -100,19 +259,24 @@ function App() {
 
   // FETCH DASHBOARD DATA
   const fetchDashboardData = async () => {
+    const version = ++requestVersion.current;
+    setLoading(true);
     try {
       setError("");
 
-      const [applicationsResponse, statsResponse] = await Promise.all([
-        getApplications({
-          page: 1,
-          limit: 100,
-          sort: "-createdAt",
-        }),
+      const [firstPage, statsResponse] = await Promise.all([
+        getApplications({ page: 1, limit: 50, sort: "-createdAt" }),
         getApplicationStats(),
       ]);
-
-      setApplications(applicationsResponse.data.data || []);
+      const allApplications = [...(firstPage.data.data || [])];
+      const totalPages = Number(firstPage.data.pagination?.totalPages || 1);
+      for (let page = 2; page <= totalPages; page++) {
+        if (version !== requestVersion.current) return;
+        const response = await getApplications({ page, limit: 50, sort: "-createdAt" });
+        allApplications.push(...(response.data.data || []));
+      }
+      if (version !== requestVersion.current) return;
+      setApplications(allApplications);
 
       setStats({
         total: 0,
@@ -125,9 +289,13 @@ function App() {
         ...statsResponse.data.data,
       });
     } catch (err) {
+      if (version !== requestVersion.current) return;
       console.error("Dashboard loading error:", err);
 
       if (err.response?.status === 401) {
+        setApplications([]);
+        setShowForm(false);
+        setShowNotifications(false);
         setUser(null);
         return;
       }
@@ -137,7 +305,7 @@ function App() {
           "Unable to load dashboard data. Please check your server."
       );
     } finally {
-      setLoading(false);
+      if (version === requestVersion.current) setLoading(false);
     }
   };
 
@@ -151,6 +319,9 @@ function App() {
 
   // LOGIN SUCCESS
   const handleLogin = (loggedInUser) => {
+    setApplications([]);
+    setStats({ total: 0, saved: 0, applied: 0, interviewing: 0, offers: 0, rejected: 0, responseRate: 0 });
+    setLoading(true);
     setUser(loggedInUser);
     setActivePage("Dashboard");
     setError("");
@@ -162,6 +333,7 @@ function App() {
     if (logoutLoading) return;
 
     setLogoutLoading(true);
+    requestVersion.current++;
 
     try {
       await logoutUser();
@@ -182,10 +354,10 @@ function App() {
   today.setHours(0, 0, 0, 0);
 
   const followUpApplications = applications
-    .filter((application) => application.followUpDate)
+    .filter((application) => application.followUpDate && !["Offer", "Rejected"].includes(application.status))
     .map((application) => ({
       ...application,
-      followUpDateObject: new Date(application.followUpDate),
+      followUpDateObject: new Date(dateKey(application.followUpDate) + "T00:00:00"),
     }))
     .filter((application) =>
       !Number.isNaN(application.followUpDateObject.getTime())
@@ -196,40 +368,35 @@ function App() {
     );
 
   const overdueFollowUps = followUpApplications.filter((application) => {
-    const date = new Date(application.followUpDateObject);
-    date.setHours(0, 0, 0, 0);
-    return date < today;
+    return dateKey(application.followUpDate) < dateKey(today);
   });
 
   const upcomingFollowUps = followUpApplications.filter((application) => {
-    const date = new Date(application.followUpDateObject);
-    date.setHours(0, 0, 0, 0);
-    return date >= today;
+    return dateKey(application.followUpDate) >= dateKey(today);
   });
 
-  const recentApplications = applications.slice(0, 5);
 
   // PIE CHART DATA
   const statusData = [
     {
       name: "Saved",
-      value: applications.filter((a) => a.status === "Saved").length,
+      value: stats.saved || 0,
     },
     {
       name: "Applied",
-      value: applications.filter((a) => a.status === "Applied").length,
+      value: stats.applied || 0,
     },
     {
       name: "Interviewing",
-      value: applications.filter((a) => a.status === "Interviewing").length,
+      value: stats.interviewing || 0,
     },
     {
       name: "Offer",
-      value: applications.filter((a) => a.status === "Offer").length,
+      value: stats.offers || 0,
     },
     {
       name: "Rejected",
-      value: applications.filter((a) => a.status === "Rejected").length,
+      value: stats.rejected || 0,
     },
   ].filter((item) => item.value > 0);
 
@@ -245,11 +412,10 @@ function App() {
     const year = date.getFullYear();
 
     const count = applications.filter((application) => {
-      const applicationDate = new Date(
-        application.appliedDate || application.createdAt
-      );
+      const applicationDate = new Date(dateKey(application.appliedDate || application.createdAt) + "T00:00:00");
 
       return (
+        application.status !== "Saved" &&
         !Number.isNaN(applicationDate.getTime()) &&
         applicationDate.getMonth() === month &&
         applicationDate.getFullYear() === year
@@ -398,7 +564,7 @@ function App() {
         <header className="topbar">
           <div>
             <h1>{activePage}</h1>
-            <p>Manage and track your job search journey.</p>
+            {activePage !== "Dashboard" && <p>Manage and track your job search journey.</p>}
           </div>
 
           <div className="topbar-actions" style={{ position: "relative" }}>
@@ -478,126 +644,15 @@ function App() {
 
         {/* DASHBOARD */}
         {activePage === "Dashboard" && (
-          <>
-            <section className="stats-grid">
-              <div className="stat-card">
-                <div className="stat-card-top">
-                  <span>Total Applications</span>
-                  <div className="stat-icon purple">
-                    <FiBriefcase />
-                  </div>
-                </div>
-                <h2>{stats.total || 0}</h2>
-                <p>All tracked applications</p>
-              </div>
-
-              <div className="stat-card">
-                <div className="stat-card-top">
-                  <span>Interviews</span>
-                  <div className="stat-icon blue">
-                    <FiCalendar />
-                  </div>
-                </div>
-                <h2>{stats.interviewing || 0}</h2>
-                <p>Active interview processes</p>
-              </div>
-
-              <div className="stat-card">
-                <div className="stat-card-top">
-                  <span>Offers</span>
-                  <div className="stat-icon green">
-                    <FiArrowUpRight />
-                  </div>
-                </div>
-                <h2>{stats.offers || 0}</h2>
-                <p>Job offers received</p>
-              </div>
-
-              <div className="stat-card">
-                <div className="stat-card-top">
-                  <span>Response Rate</span>
-                  <div className="stat-icon orange">
-                    <FiBarChart2 />
-                  </div>
-                </div>
-                <h2>{stats.responseRate || 0}%</h2>
-                <p>Applications with responses</p>
-              </div>
-            </section>
-
-            <section className="dashboard-grid">
-              <div className="dashboard-card recent-applications">
-                <div className="section-header">
-                  <div>
-                    <h2>Recent Applications</h2>
-                    <p>Your latest job applications</p>
-                  </div>
-
-                  <button
-                    className="view-all-button"
-                    onClick={() => setActivePage("My Applications")}
-                  >
-                    View All
-                  </button>
-                </div>
-
-                {loading ? (
-                  <p className="loading-text">Loading applications...</p>
-                ) : recentApplications.length === 0 ? (
-                  <div className="empty-state">
-                    <FiBriefcase />
-                    <h3>No applications yet</h3>
-                    <p>Add your first job application to get started.</p>
-                  </div>
-                ) : (
-                  <div className="recent-list">
-                    {recentApplications.map((application) => (
-                      <div className="recent-item" key={application._id}>
-                        <div className="company-avatar">
-                          {application.company?.charAt(0)?.toUpperCase()}
-                        </div>
-
-                        <div className="recent-item-info">
-                          <h4>{application.company}</h4>
-                          <p>{application.role}</p>
-                        </div>
-
-                        <span
-                          className={`status-badge ${application.status?.toLowerCase()}`}
-                        >
-                          {application.status}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              <div className="dashboard-card follow-ups-card">
-                <div className="section-header">
-                  <div>
-                    <h2>Upcoming Follow-ups</h2>
-                    <p>Stay on top of your applications</p>
-                  </div>
-                  <FiClock className="section-icon" />
-                </div>
-
-                {upcomingFollowUps.length === 0 ? (
-                  <div className="empty-state">
-                    <FiCalendar />
-                    <h3>No upcoming follow-ups</h3>
-                    <p>Your scheduled follow-ups will appear here.</p>
-                  </div>
-                ) : (
-                  <div className="follow-up-list">
-                    {upcomingFollowUps.slice(0, 5).map((application) =>
-                      renderFollowUpItem(application)
-                    )}
-                  </div>
-                )}
-              </div>
-            </section>
-          </>
+          <CareerDashboard
+            key={user._id || user.id || user.email || user.name}
+            user={user}
+            applications={applications}
+            stats={stats}
+            loading={loading}
+            onNavigate={setActivePage}
+            onAdd={() => setShowForm(true)}
+          />
         )}
 
         {/* APPLICATIONS */}
@@ -725,10 +780,10 @@ function App() {
                           paddingAngle={3}
                           label
                         >
-                          {statusData.map((entry, index) => (
+                          {statusData.map((entry) => (
                             <Cell
                               key={entry.name}
-                              fill={COLORS[index % COLORS.length]}
+                              fill={STATUS_COLORS[entry.name]}
                             />
                           ))}
                         </Pie>
@@ -744,7 +799,7 @@ function App() {
                 <div className="section-header">
                   <div>
                     <h2>Monthly Applications</h2>
-                    <p>Applications over the last six months</p>
+                    <p>Submitted applications over the last six months</p>
                   </div>
                 </div>
 
@@ -761,7 +816,7 @@ function App() {
                       <Bar
                         dataKey="applications"
                         name="Applications"
-                        fill="#e9a58b"
+                        fill="#849B80"
                         radius={[6, 6, 0, 0]}
                       />
                     </BarChart>

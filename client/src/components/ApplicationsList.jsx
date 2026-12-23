@@ -1,4 +1,3 @@
-
 import { useEffect, useState, useCallback } from "react";
 
 import {
@@ -38,12 +37,14 @@ function ApplicationsList({ onApplicationsChanged }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [deletingId, setDeletingId] = useState(null);
+
   const [editingApplication, setEditingApplication] =
     useState(null);
 
   const limit = 10;
 
   // Fetch applications
+
   const fetchApplications = useCallback(async () => {
     try {
       setLoading(true);
@@ -78,12 +79,12 @@ function ApplicationsList({ onApplicationsChanged }) {
     }
   }, [search, status, sort, page]);
 
-  // Load applications when filters change
   useEffect(() => {
     fetchApplications();
   }, [fetchApplications]);
 
-  // Refresh applications and dashboard statistics
+  // Refresh application data
+
   const refreshAllData = async () => {
     await fetchApplications();
 
@@ -93,6 +94,7 @@ function ApplicationsList({ onApplicationsChanged }) {
   };
 
   // Delete application
+
   const handleDelete = async (application) => {
     const confirmed = window.confirm(
       `Are you sure you want to delete the application for ${application.company}?`
@@ -131,12 +133,14 @@ function ApplicationsList({ onApplicationsChanged }) {
   };
 
   // Handle successful edit
+
   const handleApplicationUpdated = async () => {
     setEditingApplication(null);
     await refreshAllData();
   };
 
-  // Format application date
+  // Format date
+
   const formatDate = (date) => {
     if (!date) return "Not specified";
 
@@ -158,11 +162,13 @@ function ApplicationsList({ onApplicationsChanged }) {
 
       <section className="applications-section">
 
-        {/* Section Heading */}
+        {/* Section Header */}
+
         <div className="applications-section-header">
           <div>
             <h2>
               All Applications
+
               <span className="application-count">
                 {pagination.totalApplications}
               </span>
@@ -179,6 +185,7 @@ function ApplicationsList({ onApplicationsChanged }) {
         </div>
 
         {/* Search and Filters */}
+
         <div className="application-filters">
 
           <div className="search-box">
@@ -227,13 +234,26 @@ function ApplicationsList({ onApplicationsChanged }) {
               setPage(1);
             }}
           >
-            <option value="-createdAt">Newest First</option>
-            <option value="createdAt">Oldest First</option>
-            <option value="company">Company A-Z</option>
-            <option value="-company">Company Z-A</option>
+            <option value="-createdAt">
+              Newest First
+            </option>
+
+            <option value="createdAt">
+              Oldest First
+            </option>
+
+            <option value="company">
+              Company A-Z
+            </option>
+
+            <option value="-company">
+              Company Z-A
+            </option>
+
             <option value="-appliedDate">
               Latest Applied Date
             </option>
+
             <option value="appliedDate">
               Oldest Applied Date
             </option>
@@ -248,15 +268,21 @@ function ApplicationsList({ onApplicationsChanged }) {
             disabled={loading}
           >
             <FiRefreshCw
-              className={loading ? "refresh-spinning" : ""}
+              className={
+                loading ? "refresh-spinning" : ""
+              }
             />
           </button>
 
         </div>
 
         {/* Error Message */}
+
         {error && (
-          <div className="application-error" role="alert">
+          <div
+            className="application-error"
+            role="alert"
+          >
             <p>{error}</p>
 
             <button
@@ -269,17 +295,21 @@ function ApplicationsList({ onApplicationsChanged }) {
         )}
 
         {/* Application Records */}
+
         {loading ? (
 
           <div className="applications-empty-state">
             <div className="applications-spinner" />
+
             <h3>Loading applications</h3>
+
             <p>Please wait a moment...</p>
           </div>
 
         ) : applications.length === 0 ? (
 
           <div className="applications-empty-state">
+
             <div className="applications-empty-icon">
               <FiBriefcase />
             </div>
@@ -305,13 +335,13 @@ function ApplicationsList({ onApplicationsChanged }) {
                 Clear Filters
               </button>
             )}
+
           </div>
 
         ) : (
 
           <div className="application-list">
 
-            {/* Desktop Column Headings */}
             <div className="application-list-heading">
               <span>Company & Role</span>
               <span>Status</span>
@@ -325,11 +355,13 @@ function ApplicationsList({ onApplicationsChanged }) {
                 className="application-row"
                 key={application._id}
                 style={{
-                  animationDelay: `${Math.min(index, 9) * 0.05}s`,
+                  animationDelay:
+                    `${Math.min(index, 9) * 0.05}s`,
                 }}
               >
 
                 {/* Company Information */}
+
                 <div className="application-company">
 
                   <div className="application-company-avatar">
@@ -339,7 +371,9 @@ function ApplicationsList({ onApplicationsChanged }) {
                   </div>
 
                   <div className="company-info">
+
                     <h3>{application.company}</h3>
+
                     <p>{application.role}</p>
 
                     <small>
@@ -348,11 +382,13 @@ function ApplicationsList({ onApplicationsChanged }) {
                       {application.location ||
                         "Location not specified"}
                     </small>
+
                   </div>
 
                 </div>
 
                 {/* Application Status */}
+
                 <div className="application-status">
 
                   <span
@@ -361,21 +397,27 @@ function ApplicationsList({ onApplicationsChanged }) {
                       "saved"
                     }`}
                   >
+
                     <span className="status-dot" />
 
                     {application.status || "Saved"}
+
                   </span>
 
                 </div>
 
-                {/* Application Date */}
+                {/* Applied Date */}
+
                 <span className="application-date">
+
                   <FiCalendar />
 
                   {formatDate(application.appliedDate)}
+
                 </span>
 
-                {/* Actions */}
+                {/* Action Buttons */}
+
                 <div className="application-actions">
 
                   <button
@@ -393,16 +435,24 @@ function ApplicationsList({ onApplicationsChanged }) {
                   <button
                     type="button"
                     className="delete-button"
-                    onClick={() => handleDelete(application)}
-                    disabled={deletingId === application._id}
+                    onClick={() =>
+                      handleDelete(application)
+                    }
+                    disabled={
+                      deletingId === application._id
+                    }
                     title="Delete application"
                     aria-label={`Delete ${application.company}`}
                   >
+
                     {deletingId === application._id ? (
-                      <FiRefreshCw className="refresh-spinning" />
+                      <FiRefreshCw
+                        className="refresh-spinning"
+                      />
                     ) : (
                       <FiTrash2 />
                     )}
+
                   </button>
 
                 </div>
@@ -416,6 +466,7 @@ function ApplicationsList({ onApplicationsChanged }) {
         )}
 
         {/* Pagination */}
+
         {!loading && pagination.totalPages > 1 && (
 
           <div className="applications-pagination">
@@ -432,9 +483,12 @@ function ApplicationsList({ onApplicationsChanged }) {
             </button>
 
             <span>
-              Page <strong>{pagination.currentPage}</strong>
+
+              Page{" "}
+              <strong>{pagination.currentPage}</strong>
               {" "}of{" "}
               <strong>{pagination.totalPages}</strong>
+
             </span>
 
             <button
@@ -454,7 +508,8 @@ function ApplicationsList({ onApplicationsChanged }) {
 
       </section>
 
-      {/* Edit Application Popup */}
+      {/* Edit Application Modal */}
+
       {editingApplication && (
         <ApplicationForm
           application={editingApplication}
